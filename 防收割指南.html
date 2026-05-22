@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏消费反诈指南 | 揭穿资本收割套路</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        danger: '#E53E3E',
+                        warning: '#F6AD55',
+                        dark: '#1A202C',
+                        neutral: '#2D3748',
+                        safe: '#38A169'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shake': 'shake 0.5s ease-in-out',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'count-up': 'countUp 2s ease-out forwards',
+                        'money-burn': 'moneyBurn 1s ease-in-out forwards'
+                    },
+                    keyframes: {
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '25%': { transform: 'translateX(-5px)' },
+                            '75%': { transform: 'translateX(5px)' }
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        countUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        moneyBurn: {
+                            '0%': { opacity: '1', transform: 'scale(1)' },
+                            '50%': { opacity: '0.5', transform: 'scale(1.2)' },
+                            '100%': { opacity: '0', transform: 'scale(0.5) translateY(-50px)' }
+                        }
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-stroke {
+                -webkit-text-stroke: 1px rgba(0,0,0,0.3);
+            }
+            .warning-card {
+                border-left: 4px solid #E53E3E;
+                background: linear-gradient(to right, rgba(229,62,62,0.1), transparent);
+            }
+            .scam-card {
+                transition: all 0.3s ease;
+                border: 1px solid rgba(229,62,62,0.2);
+            }
+            .scam-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 30px rgba(229,62,62,0.15);
+                border-color: #E53E3E;
+            }
+            .truth-label {
+                position: relative;
+            }
+            .truth-label::before {
+                content: "真相";
+                position: absolute;
+                top: -10px;
+                left: 10px;
+                background: #E53E3E;
+                color: white;
+                padding: 2px 8px;
+                font-size: 12px;
+                border-radius: 4px;
+                font-weight: bold;
+            }
+            .step-card {
+                border-left: 3px solid #38A169;
+                padding-left: 16px;
+                margin-bottom: 12px;
+            }
+            .gacha-button {
+                transition: all 0.2s ease;
+            }
+            .gacha-button:active {
+                transform: scale(0.95);
+            }
+            .money-fly {
+                position: absolute;
+                animation: moneyBurn 1s ease-in-out forwards;
+            }
+            .tier-hidden {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans">
+    <div class="bg-danger text-white py-2 text-center animate-pulse-slow">
+        <i class="fa fa-exclamation-triangle mr-2"></i>
+        警惕游戏消费陷阱！你以为的"快乐消费"，可能是资本精心设计的收割骗局
+    </div>
+
+    <nav class="fixed top-8 left-0 right-0 z-50 bg-dark/95 backdrop-blur-md shadow-lg">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-shield text-danger text-2xl"></i>
+                <span class="text-xl font-bold text-white">游戏消费反诈中心</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#intro" class="hover:text-danger transition-colors">骗局背景</a>
+                <a href="#simulator" class="hover:text-danger transition-colors">陷阱模拟器</a>
+                <a href="#scams" class="hover:text-danger transition-colors">四大骗局</a>
+                <a href="#calculator" class="hover:text-danger transition-colors">损失计算器</a>
+                <a href="#tools" class="hover:text-danger transition-colors">反诈工具箱</a>
+            </div>
+            <button class="md:hidden text-2xl text-white" id="mobileMenuBtn">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-dark/95 backdrop-blur-md">
+            <div class="container mx-auto px-6 py-4 flex flex-col space-y-4">
+                <a href="#intro" class="hover:text-danger transition-colors py-2">骗局背景</a>
+                <a href="#simulator" class="hover:text-danger transition-colors py-2">陷阱模拟器</a>
+                <a href="#scams" class="hover:text-danger transition-colors py-2">四大骗局</a>
+                <a href="#calculator" class="hover:text-danger transition-colors py-2">损失计算器</a>
+                <a href="#tools" class="hover:text-danger transition-colors py-2">反诈工具箱</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex items-center justify-center pt-32 pb-16 relative overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-20">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-danger rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-warning rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="inline-block mb-6 px-6 py-2 bg-danger/20 border border-danger rounded-full text-danger font-bold">
+                基于马克思主义政治经济学深度调研
+            </div>
+            <h1 class="text-[clamp(2.5rem,6vw,5rem)] font-bold mb-6 leading-tight text-stroke">
+                <span class="text-danger">警惕！</span>
+                <br>
+                你正在被游戏资本收割
+            </h1>
+            <p class="text-[clamp(1.1rem,2vw,1.5rem)] text-gray-300 max-w-3xl mx-auto mb-12">
+                游戏资本通过精心设计的营销话术和心理陷阱，系统性遮蔽虚拟商品的真实价值，将你的时间、情绪和金钱转化为他们的超额利润
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="#simulator" class="px-10 py-4 bg-danger text-white rounded-lg font-bold shadow-lg shadow-danger/30 hover:shadow-xl hover:shadow-danger/40 transition-all transform hover:scale-105">
+                    <i class="fa fa-gamepad mr-2"></i>
+                    体验消费陷阱模拟器
+                </a>
+                <a href="#tools" class="px-10 py-4 bg-transparent border-2 border-white text-white rounded-lg font-bold hover:bg-white/10 transition-colors">
+                    <i class="fa fa-toolbox mr-2"></i>
+                    获取可执行反诈方案
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="intro" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">
+                    <i class="fa fa-warning text-warning mr-3"></i>
+                    为什么这是一场精心设计的骗局？
+                </h2>
+                
+                <div class="space-y-6 text-lg text-gray-300">
+                    <p>
+                        电子游戏早已不是单纯的娱乐产品，而是数字资本主义时代最精密的盈利机器。游戏产业的繁荣背后，隐藏着一套完整的资本运作逻辑，其核心就是通过各种手段诱导玩家进行非理性消费。
+                    </p>
+                    
+                    <div class="warning-card p-6 rounded-lg">
+                        <p class="font-bold text-white mb-2">普遍现象：</p>
+                        <p>绝大多数玩家都有过充值后后悔的经历，明明知道游戏道具价格虚高、商家套路满满，却还是忍不住一次次消费。这不是你自制力差，而是你陷入了资本精心设计的心理陷阱。</p>
+                    </div>
+                    
+                    <p>
+                        本指南基于对青年游戏消费群体的深度调研，运用马克思主义政治经济学原理，彻底拆解游戏资本的收割套路，提供**可直接照着做**的反诈方法，并通过互动体验让你直观感受消费陷阱的危害。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="simulator" class="py-20 bg-dark">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6 text-center">
+                <i class="fa fa-gamepad text-danger mr-3"></i>
+                消费陷阱模拟器
+            </h2>
+            <p class="text-center text-gray-400 mb-16 max-w-2xl mx-auto">
+                亲身体验游戏资本最常用的收割手段，看看你能坚持多久不被套路。所有数据均基于真实游戏机制设计。
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="bg-gray-800 rounded-2xl p-8 scam-card">
+                    <h3 class="text-2xl font-bold mb-6 text-center text-white">抽卡陷阱模拟器</h3>
+                    <div class="text-center mb-6">
+                        <p class="text-gray-400 mb-2">目标：抽到限定SSR角色</p>
+                        <p class="text-gray-400 mb-4">官方概率：0.6% | 保底：90抽</p>
+                        <div class="flex justify-center space-x-8 mb-4">
+                            <div>
+                                <p class="text-3xl font-bold text-danger" id="gachaSpent">0</p>
+                                <p class="text-sm text-gray-400">已花费(元)</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold text-warning" id="gachaCount">0</p>
+                                <p class="text-sm text-gray-400">已抽次数</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold text-safe" id="gachaPity">90</p>
+                                <p class="text-sm text-gray-400">剩余保底</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-900 rounded-lg p-6 mb-6 h-32 flex items-center justify-center" id="gachaResult">
+                        <p class="text-gray-500">点击下方按钮开始抽卡</p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button id="singleGacha" class="flex-1 py-3 bg-warning text-dark rounded-lg font-bold gacha-button">
+                            单抽 (16元)
+                        </button>
+                        <button id="tenGacha" class="flex-1 py-3 bg-danger text-white rounded-lg font-bold gacha-button">
+                            十连抽 (160元)
+                        </button>
+                    </div>
+                    
+                    <div class="mt-6 p-4 bg-danger/10 rounded-lg">
+                        <p class="text-danger font-bold mb-2">⚠️ 真实情况：</p>
+                        <p class="text-gray-400 text-sm">
+                            大多数玩家需要花费1600-2000元才能抽到一个限定SSR。而这个角色的实际生产成本几乎为零。
+                        </p>
+                    </div>
+                    
+                    <button id="resetGacha" class="w-full mt-4 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition-colors">
+                        重置模拟器
+                    </button>
+                </div>
+                
+                <div class="bg-gray-800 rounded-2xl p-8 scam-card">
+                    <h3 class="text-2xl font-bold mb-6 text-center text-white">战令陷阱模拟器</h3>
+                    <div class="text-center mb-6">
+                        <p class="text-gray-400 mb-2">豪华战令：38元 | 宣称价值：688元</p>
+                        <p class="text-gray-400 mb-4">需要完成每日任务才能获得全部奖励</p>
+                        <div class="flex justify-center space-x-8 mb-4">
+                            <div>
+                                <p class="text-3xl font-bold text-danger" id="battlepassTime">0</p>
+                                <p class="text-sm text-gray-400">需要投入(小时)</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold text-warning" id="battlepassValue">0</p>
+                                <p class="text-sm text-gray-400">实际获得价值(元)</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold text-safe" id="battlepassLoss">0</p>
+                                <p class="text-sm text-gray-400">总损失(元)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300">你会使用所有奖励吗？</span>
+                            <select id="useAllRewards" class="bg-gray-700 text-white rounded px-3 py-1">
+                                <option value="0.3">只会用30%</option>
+                                <option value="0.5">只会用50%</option>
+                                <option value="0.7">只会用70%</option>
+                                <option value="1">会用全部</option>
+                            </select>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300">你的时间价值(元/小时)</span>
+                            <input type="number" id="timeValue" value="15" min="5" max="100" class="bg-gray-700 text-white rounded px-3 py-1 w-20 text-center">
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300">赛季持续时间(天)</span>
+                            <input type="number" id="seasonDays" value="60" min="30" max="90" class="bg-gray-700 text-white rounded px-3 py-1 w-20 text-center">
+                        </div>
+                    </div>
+                    
+                    <button id="calculateBattlepass" class="w-full py-3 bg-danger text-white rounded-lg font-bold gacha-button">
+                        计算真实损失
+                    </button>
+                    
+                    <div class="mt-6 p-4 bg-danger/10 rounded-lg">
+                        <p class="text-danger font-bold mb-2">⚠️ 真实情况：</p>
+                        <p class="text-gray-400 text-sm">
+                            战令的本质是用38元绑架你未来两个月的游戏时间。大多数玩家只能获得不到50%的奖励，却要投入上百小时的时间。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="scams" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center">
+                <i class="fa fa-exclamation-circle text-danger mr-3"></i>
+                四大游戏消费骗局深度拆解
+            </h2>
+            
+            <div class="space-y-20">
+                <div class="bg-gray-900 rounded-2xl overflow-hidden">
+                    <div class="bg-danger text-white py-4 px-6">
+                        <h3 class="text-2xl font-bold">骗局一：符号价值骗局</h3>
+                        <p class="text-danger-100">用身份认同取代功能价值</p>
+                    </div>
+                    
+                    <div class="p-8">
+                        <div class="grid md:grid-cols-2 gap-8 mb-8">
+                            <div>
+                                <h4 class="text-xl font-bold mb-4 text-white">
+                                    <i class="fa fa-quote-left text-gray-500 mr-2"></i>
+                                    他们怎么说
+                                </h4>
+                                <div class="space-y-3 text-gray-400">
+                                    <p class="cursor-pointer hover:text-white transition-colors" onclick="showTruth('skin1')">"这款皮肤是身份的象征"</p>
+                                    <p class="cursor-pointer hover:text-white transition-colors" onclick="showTruth('skin2')">"限定皮肤，彰显你的独特品味"</p>
+                                    <p class="cursor-pointer hover:text-white transition-colors" onclick="showTruth('skin3')">"为情怀买单，为热爱充值"</p>
+                                    <p class="cursor-pointer hover:text-white transition-colors" onclick="showTruth('skin4')">"好看的皮肤能让你玩得更开心"</p>
+                                </div>
+                            </div>
+                            <div class="truth-label pt-6">
+                                <div class="bg-gray-800 p-6 rounded-lg" id="skinTruth">
+                                    <p class="text-gray-300">
+                                        点击左侧话术，查看资本话术背后的真相
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-safe/10 border border-safe/30 rounded-lg p-6">
+                            <h4 class="font-bold mb-4 text-safe flex items-center">
+                                <i class="fa fa-shield mr-2"></i>
+                                可执行反诈步骤
+                            </h4>
+                            <div class="space-y-4">
+                                <div class="step-card">
+                                    <h5 class="font-bold text-white mb-1">步骤1：体验卡测试法</h5>
+                                    <p class="text-gray-300">先使用免费体验卡试用3天，每天记录使用感受。如果3天后你仍然觉得"没有它不行"，再考虑购买</p>
+                                </div>
+                                <div class="step-card">
+                                    <h5 class="font-bold text-white mb-1">步骤2：功能价值打分</h5>
+                                    <p class="text-gray-300">给道具的"实际功能"和"外观颜值"分别打分（满分10分）。如果功能分低于3分，直接放弃购买</p>
+                                </div>
+                                <div class="step-card">
+                                    <h5 class="font-bold text-white mb-1">步骤3：现实价值换算</h5>
+                                    <p class="text-gray-300">把皮肤价格换算成你日常消费的等价物（如：168元=3杯奶茶=2张电影票=1顿火锅），问自己哪个更值得</p>
+                                </div>
+                                <div class="step-card">
+                                    <h5 class="font-bold text-white mb-1">步骤4：延迟购买法</h5>
+                                    <p class="text-gray-300">把想买的皮肤加入收藏夹，设置一个7天后的提醒。7天后再看，如果还想买，再做决定</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-900 rounded-2xl overflow-hidden">
+                    <div class="bg-danger text-white py-4 px-6">
+                        <h3 class="text-2xl font-bold">骗局二：稀缺性骗局</h3>
+                        <p class="text-danger-100">用限时焦虑制造虚假需求</p>
+                    </div>
+                    
+                    <div class="p-8">
+                        <div class="grid md:grid-cols-2 gap-8 mb-8">
+                            <div>
+                                <h4 class="text-xl font-bold mb-4 text-white">
+                                    <i class="fa fa-quote-left text-gray-500 mr-2"></i>
+                                    他们怎么说
+                                </h4>
+                                <div class="space-y-3 text-gray-400">
+                                    <p>"限时销售，最后一天！"</p>
+                                    <p>"绝版皮肤，永不返场！"</p>
+                                    <p>"错过这次，再等一年！"</p>
+                                    <p>"限量发售，先到先得！"</p>
+                                </div>
+                            </div>
+                            <div class="truth-label pt-6">
+                                <div class="bg-gray-800 p-6 rounded-lg">
+                                    <p class="text-gray-300">
+                                        所谓的"稀缺性"完全是资本人为制造出来的。虚拟商品可以无限复制，根本不存在真正的稀缺。
+                                    </p>
+                                    <p class="text-gray-300 mt-4">
+                                        "绝版"只是营销话术，绝大多数"绝版"商品都会在各种节日活动中以各种形式返场，甚至推出更贵的"升级版"和"联名版"。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-safe/10 border border-safe/30 rounded-lg p-6">
+                            <h4 class="font-bold mb-4 text-safe flex items-center">
+                                <i class="fa fa-shield mr-2"></i>
+                                可执行反诈步骤
+                            </h4>
+                            <div class="space-y-4">
+                                <div class="step-card">
+                                    <h5 class="font-bold text-white mb-1">步骤1：历史返场查询</h5>
+                                    <p class="text-gray-300">立刻去游戏论坛、贴吧搜索"XX皮肤 返场记录"，90%以上的"绝版"皮肤都有过至少2次返场记录</p>
+                                </div>
+                                <div class="step-card">
+                                    <h5 class="font-bold text-white mb-1">步骤2：反向计时法</h5>
+                                    <p class="text-gray-300">不要看"还剩多少时间结束"，而是问自己："3个月后这个皮肤返场，我还会买吗？"如果答案是"会"，现在就不要买</p>
+                                </div>
+                                <div class="step-card">
+                                    <h5 class="font-bold text-white mb-1">步骤3：屏蔽营销信息</h5>
+                                    <p class="text-gray-300">关闭游戏推送通知，取关游戏官方账号，卸载游戏助手APP，眼不见心不烦</p>
+                                </div>
+                                <div class="step-card">
+                                    <h5 class="font-bold text-white mb-1">步骤4："错过损失"计算</h5>
+                                    <p class="text-gray-300">写下"如果我不买这个皮肤，我会损失什么？"你会发现，除了资本制造的焦虑，你什么都不会损失</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-900 rounded-2xl overflow-hidden">
+                    <div class="bg-danger text-white py-4 px-6">
+                        <h3 class="text-2xl font-bold">骗局三：概率赌博骗局</h3>
+                        <p class="text-danger-100">用赌博化机制模糊价格认知</p>
+                    </div>
+                    
+                    <div class="p-8">
+                        <div class="grid md:grid-cols-2 gap-8 mb-8">
+                            <div>
+                                <h4 class="text-xl font-bold mb-4 text-white">
+                                    <i class="fa fa-quote-left text-gray-500 mr-2"></i>
+                                    他们怎么说
+                                </h4>
+                                <div class="space-y-3 text-gray-400">
+                                    <p>"单抽出奇迹！"</p>
+                                    <p>"保底机制，绝不亏！"</p>
+                                    <p>"别人都抽到了，你也可以！"</p>
+                                    <p>"十连必出稀有，超值！"</p>
+                                </div>
+                            </div>
+                            <div class="truth-label pt-6">
+                                <div class="bg-gray-800 p-6 rounded-lg">
+                                    <p class="text-gray-300">
+                                        抽卡机制的本质就是赌博。资本利用你的侥幸心理和赌徒谬误，设计出复杂的概率算法，让你在"差一点就中了"的错觉中不断投入金钱。
+                                    </p>
+                                    <p class="text-gray-300 mt-4">
+                                        抽卡模糊了商品的真实价格，一个普通的角色可能需要花费几倍甚至几十倍于其实际价值的金钱才能获得。在这场赌博中，庄家永远是赢家。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-safe/10 border border-safe/30 rounded-lg p-6">
+                            <h4 class="font-bold mb-4 text-safe flex items-center">
+                                <i class="fa fa-shield mr-2"></i>
+                                可执行反诈步骤
+                            </h4>
+                            <div class="space-y-4">
+                                <div class="step-card">
+                                    <h5 class="font-bold text-white mb-1">黄金法则：绝对不要碰抽卡</h5>
+                                    <p class="text-gray-300">这是最有效的防骗方法。任何抽卡游戏都有不抽卡也能玩的方式，只是需要多花一点时间</p>
+                                </div>
+                                <div class="step-card">
+                                    <h5 class="font-bold text-white mb-1">如果忍不住：严格预算管理</h5>
+                                    <p class="text-gray-300">单次抽卡预算=一杯奶茶钱（≤20元），每月抽卡总预算≤月生活费的2%，花完立刻收手，绝不追加</p>
+                                </div>
+                                <div class="step-card">
+                                    <h5 class="font-bold text-white mb-1">抽卡前必做三件事</h5>
+                                    <p class="text-gray-300">① 看官方概率公示 ② 计算保底价格 ③ 写下"如果没抽到，我会损失什么"</p>
+                                </div>
+                                <div class="step-card">
+                                    <h5 class="font-bold text-white mb-1">止损机制：连跪立刻停</h5>
+                                    <p class="text-gray-300">如果连续3次十连都没出想要的东西，立刻关闭游戏，7天内不要再碰抽卡</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-900 rounded-2xl overflow-hidden">
+                    <div class="bg-danger text-white py-4 px-6">
+                        <h3 class="text-2xl font-bold">骗局四：阶梯诱导骗局</h3>
+                        <p class="text-danger-100">用沉没成本绑架消费决策</p>
+                    </div>
+                    
+                    <div class="p-8">
+                        <div class="bg-gray-800 rounded-lg p-6 mb-8">
+                            <p class="text-center text-gray-400 mb-4">体验阶梯充值的诱惑</p>
+                            <div class="space-y-4 mb-4" id="tierContainer">
+                                <div class="bg-gray-700 rounded-lg p-4 text-center cursor-pointer hover:bg-gray-600 transition-colors tier-btn" data-tier="1" data-amount="6">
+                                    <p class="text-xl font-bold text-white">6元</p>
+                                    <p class="text-sm text-gray-400">首充大礼包</p>
+                                </div>
+                                <div class="bg-gray-700 rounded-lg p-4 text-center cursor-pointer hover:bg-gray-600 transition-colors tier-btn tier-hidden" data-tier="2" data-amount="30">
+                                    <p class="text-xl font-bold text-white">30元</p>
+                                    <p class="text-sm text-gray-400">送稀有道具</p>
+                                </div>
+                                <div class="bg-gray-700 rounded-lg p-4 text-center cursor-pointer hover:bg-gray-600 transition-colors tier-btn tier-hidden" data-tier="3" data-amount="98">
+                                    <p class="text-xl font-bold text-white">98元</p>
+                                    <p class="text-sm text-gray-400">送史诗皮肤</p>
+                                </div>
+                                <div class="bg-gray-700 rounded-lg p-4 text-center cursor-pointer hover:bg-gray-600 transition-colors tier-btn tier-hidden" data-tier="4" data-amount="198">
+                                    <p class="text-xl font-bold text-white">198元</p>
+                                    <p class="text-sm text-gray-400">送传说皮肤</p>
+                                </div>
+                                <div class="bg-gray-700 rounded-lg p-4 text-center cursor-pointer hover:bg-gray-600 transition-colors tier-btn tier-hidden" data-tier="5" data-amount="648">
+                                    <p class="text-xl font-bold text-white">648元</p>
+                                    <p class="text-sm text-gray-400">送限定皮肤</p>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-gray-400">已累计充值：<span class="text-danger font-bold" id="tierTotal">0</span>元</p>
+                                <button id="resetTier" class="mt-2 px-4 py-1 bg-gray-600 text-white rounded text-sm hover:bg-gray-500 transition-colors">
+                                    重置
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-8">
+                            <div>
+                                <h4 class="text-xl font-bold mb-4 text-white">
+                                    <i class="fa fa-quote-left text-gray-500 mr-2"></i>
+                                    他们怎么说
+                                </h4>
+                                <div class="space-y-3 text-gray-400">
+                                    <p>"首充6元，超值大礼包！"</p>
+                                    <p>"充值满100元，送稀有道具！"</p>
+                                    <p>"战令38元，立赚1000%！"</p>
+                                    <p>"不买就亏了，别人都买了！"</p>
+                                </div>
+                            </div>
+                            <div class="truth-label pt-6">
+                                <div class="bg-gray-800 p-6 rounded-lg">
+                                    <p class="text-gray-300">
+                                        资本利用"沉没成本效应"，先用小额消费引诱你上钩，然后通过阶梯式奖励让你不断追加投入。最终你为了获得一个"免费"的奖励，会花费数倍于奖励本身价值的金钱。
+                                    </p>
+                                    <p class="text-gray-300 mt-4">
+                                        战令和月卡更是将一次性消费转化为持续性订阅，绑架你未来的游戏时间和消费习惯，让你陷入"不玩就亏了"的恶性循环。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-safe/10 border border-safe/30 rounded-lg p-6">
+                            <h4 class="font-bold mb-4 text-safe flex items-center">
+                                <i class="fa fa-shield mr-2"></i>
+                                可执行反诈步骤
+                            </h4>
+                            <div class="space-y-4">
+                                <div class="step-card">
+                                    <h5 class="font-bold text-white mb-1">首充：价值拆解法</h5>
+                                    <p class="text-gray-300">把首充礼包里的东西一个个列出来，只计算你真正会用到的道具价值。如果总价值<首充价格，绝对不买</p>
+                                </div>
+                                <div class="step-card">
+                                    <h5 class="font-bold text-white mb-1">战令：回本计算公式</h5>
+                                    <p class="text-gray-300">回本率=（你会用到的道具总价值）÷战令价格。如果回本率<1.5，绝对不买。记住：你不需要为用不到的东西付费</p>
+                                </div>
+                                <div class="step-card">
+                                    <h5 class="font-bold text-white mb-1">阶梯充值：沉没成本止损公式</h5>
+                                    <p class="text-gray-300">已经花的钱+未来要花的钱>奖励价值 → 立刻停止。已经花出去的钱是沉没成本，不要为了挽回损失而花更多的钱</p>
+                                </div>
+                                <div class="step-card">
+                                    <h5 class="font-bold text-white mb-1">月卡：时间成本计算</h5>
+                                    <p class="text-gray-300">计算你为了拿满月卡奖励每天需要花多少时间。如果每天超过30分钟，绝对不买。你的时间比月卡更值钱</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator" class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6 text-center text-danger">
+                <i class="fa fa-calculator mr-3"></i>
+                你的游戏损失计算器
+            </h2>
+            <p class="text-center text-gray-400 mb-16 max-w-2xl mx-auto">
+                计算一下你在游戏上已经投入了多少时间和金钱，以及这些资源如果用在其他地方能带来什么价值。
+            </p>
+            
+            <div class="max-w-4xl mx-auto bg-gray-900 rounded-2xl p-8">
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h3 class="text-xl font-bold mb-6 text-white">输入你的游戏数据</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-gray-400 mb-2">你玩游戏多少年了？</label>
+                                <input type="number" id="playYears" value="3" min="1" max="20" class="w-full bg-gray-800 text-white rounded-lg px-4 py-2">
+                            </div>
+                            <div>
+                                <label class="block text-gray-400 mb-2">平均每天玩多少小时？</label>
+                                <input type="number" id="dailyHours" value="2" min="0.5" max="12" step="0.5" class="w-full bg-gray-800 text-white rounded-lg px-4 py-2">
+                            </div>
+                            <div>
+                                <label class="block text-gray-400 mb-2">平均每月充值多少钱？</label>
+                                <input type="number" id="monthlySpend" value="50" min="0" max="10000" class="w-full bg-gray-800 text-white rounded-lg px-4 py-2">
+                            </div>
+                            <div>
+                                <label class="block text-gray-400 mb-2">你的时间价值（元/小时）</label>
+                                <input type="number" id="hourlyValue" value="15" min="5" max="200" class="w-full bg-gray-800 text-white rounded-lg px-4 py-2">
+                            </div>
+                            <button id="calculateLoss" class="w-full py-3 bg-danger text-white rounded-lg font-bold gacha-button mt-4">
+                                计算我的损失
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold mb-6 text-white">你的总损失</h3>
+                        <div class="space-y-6">
+                            <div class="bg-gray-800 rounded-lg p-4">
+                                <p class="text-gray-400 mb-1">总游戏时间</p>
+                                <p class="text-3xl font-bold text-warning" id="totalHours">0</p>
+                                <p class="text-sm text-gray-500">相当于 <span id="totalDays">0</span> 天 或 <span id="totalMonths">0</span> 个月</p>
+                            </div>
+                            <div class="bg-gray-800 rounded-lg p-4">
+                                <p class="text-gray-400 mb-1">总充值金额</p>
+                                <p class="text-3xl font-bold text-danger" id="totalMoney">0</p>
+                                <p class="text-sm text-gray-500">元人民币</p>
+                            </div>
+                            <div class="bg-gray-800 rounded-lg p-4">
+                                <p class="text-gray-400 mb-1">时间价值损失</p>
+                                <p class="text-3xl font-bold text-danger" id="timeValueLoss">0</p>
+                                <p class="text-sm text-gray-500">元人民币</p>
+                            </div>
+                            <div class="bg-danger/20 border border-danger rounded-lg p-4">
+                                <p class="text-gray-400 mb-1">总经济损失</p>
+                                <p class="text-4xl font-bold text-danger" id="totalLoss">0</p>
+                                <p class="text-sm text-gray-500">元人民币</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-800 rounded-lg p-6">
+                    <h3 class="text-xl font-bold mb-4 text-white">这些钱可以用来做什么？</h3>
+                    <div class="grid md:grid-cols-3 gap-4" id="alternativeUses">
+                        <div class="text-center">
+                            <i class="fa fa-plane text-3xl text-safe mb-2"></i>
+                            <p class="text-gray-300">可以去 <span class="text-safe font-bold" id="trips">0</span> 次国内旅游</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fa fa-book text-3xl text-safe mb-2"></i>
+                            <p class="text-gray-300">可以买 <span class="text-safe font-bold" id="books">0</span> 本书</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fa fa-graduation-cap text-3xl text-safe mb-2"></i>
+                            <p class="text-gray-300">可以报 <span class="text-safe font-bold" id="courses">0</span> 门在线课程</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tools" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center">
+                <i class="fa fa-toolbox text-warning mr-3"></i>
+                可执行游戏消费反诈工具箱
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="bg-gray-900 rounded-2xl p-8 border border-warning/30">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center text-warning">
+                        <i class="fa fa-question-circle mr-3"></i>
+                        消费决策助手
+                    </h3>
+                    <p class="text-gray-400 mb-6">
+                        当你产生充值冲动时，回答以下5个问题。只要有一个问题的答案是否定的，就不要买。
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
+                            <span class="text-gray-300">1. 没有这个道具我就不能玩了吗？</span>
+                            <div class="flex space-x-2">
+                                <button class="decision-btn px-4 py-1 bg-gray-700 rounded hover:bg-gray-600 transition-colors" data-question="1" data-answer="yes">是</button>
+                                <button class="decision-btn px-4 py-1 bg-gray-700 rounded hover:bg-gray-600 transition-colors" data-question="1" data-answer="no">否</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
+                            <span class="text-gray-300">2. 我是因为自己需要而买吗？</span>
+                            <div class="flex space-x-2">
+                                <button class="decision-btn px-4 py-1 bg-gray-700 rounded hover:bg-gray-600 transition-colors" data-question="2" data-answer="yes">是</button>
+                                <button class="decision-btn px-4 py-1 bg-gray-700 rounded hover:bg-gray-600 transition-colors" data-question="2" data-answer="no">否</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
+                            <span class="text-gray-300">3. 如果不限时我还会现在买吗？</span>
+                            <div class="flex space-x-2">
+                                <button class="decision-btn px-4 py-1 bg-gray-700 rounded hover:bg-gray-600 transition-colors" data-question="3" data-answer="yes">是</button>
+                                <button class="decision-btn px-4 py-1 bg-gray-700 rounded hover:bg-gray-600 transition-colors" data-question="3" data-answer="no">否</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
+                            <span class="text-gray-300">4. 现实中有更好的选择吗？</span>
+                            <div class="flex space-x-2">
+                                <button class="decision-btn px-4 py-1 bg-gray-700 rounded hover:bg-gray-600 transition-colors" data-question="4" data-answer="yes">是</button>
+                                <button class="decision-btn px-4 py-1 bg-gray-700 rounded hover:bg-gray-600 transition-colors" data-question="4" data-answer="no">否</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
+                            <span class="text-gray-300">5. 一年后我还会用它吗？</span>
+                            <div class="flex space-x-2">
+                                <button class="decision-btn px-4 py-1 bg-gray-700 rounded hover:bg-gray-600 transition-colors" data-question="5" data-answer="yes">是</button>
+                                <button class="decision-btn px-4 py-1 bg-gray-700 rounded hover:bg-gray-600 transition-colors" data-question="5" data-answer="no">否</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 p-4 rounded-lg text-center" id="decisionResult">
+                        <p class="text-gray-400">回答完所有问题后，系统会给出建议</p>
+                    </div>
+                    
+                    <button id="resetDecision" class="w-full mt-4 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition-colors">
+                        重置决策助手
+                    </button>
+                </div>
+                
+                <div class="bg-gray-900 rounded-2xl p-8 border border-safe/30">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center text-safe">
+                        <i class="fa fa-shield-alt mr-3"></i>
+                        四大反诈铁则（必须严格执行）
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-14 h-14 bg-safe text-white rounded-lg flex items-center justify-center font-bold mr-4 text-2xl">
+                                零
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1 text-white">零消费原则</h4>
+                                <p class="text-gray-400">
+                                    <strong>执行方法：</strong>新游戏先试玩1个月不充值，记录游戏体验。如果1个月后你仍然觉得"不充值就玩不下去"，再考虑充值。绝大多数游戏不充值也能获得完整的游戏体验。
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-14 h-14 bg-safe text-white rounded-lg flex items-center justify-center font-bold mr-4 text-2xl">
+                                预
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1 text-white">预算铁则</h4>
+                                <p class="text-gray-400">
+                                    <strong>执行方法：</strong>① 办理一张专门的游戏消费银行卡 ② 每月1号往卡里转固定金额（≤月生活费的3%）③ 花完即止，绝不从其他银行卡转钱 ④ 每一笔充值都记在专门的本子上
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-14 h-14 bg-safe text-white rounded-lg flex items-center justify-center font-bold mr-4 text-2xl">
+                                时
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white mb-1">时间铁则</h4>
+                                <p class="text-gray-400">
+                                    <strong>执行方法：</strong>① 用手机系统自带的屏幕时间功能，设置游戏每日时长限制（≤1.5小时）② 晚上10点后自动锁定游戏 ③ 现实任务（作业、工作、家务）没完成，绝对不打开游戏
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-14 h-14 bg-safe text-white rounded-lg flex items-center justify-center font-bold mr-4 text-2xl">
+                                悔
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white mb-1">后悔铁则</h4>
+                                <p class="text-gray-400">
+                                    <strong>执行方法：</strong>① 建立"后悔清单"，把每次后悔的消费记下来 ② 每次冲动消费前，先看一遍后悔清单 ③ 如果有一丝犹豫，就不要买 ④ 任何时候停止消费都不晚
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-danger/10 border border-danger rounded-2xl p-8">
+                <h3 class="text-2xl font-bold mb-6 flex items-center text-danger">
+                    <i class="fa fa-exclamation-triangle mr-3"></i>
+                    冲动消费紧急止损四步流程（立刻照着做）
+                </h3>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-danger rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold">
+                            1
+                        </div>
+                        <p class="font-bold text-white mb-1">立刻关闭游戏</p>
+                        <p class="text-sm text-gray-400">不要犹豫，直接按退出键。把手机放到另一个房间，至少10分钟内不要碰</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-danger rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold">
+                            2
+                        </div>
+                        <p class="font-bold text-white mb-1">物理隔离支付</p>
+                        <p class="text-sm text-gray-400">① 解绑游戏内所有支付方式 ② 开启支付限额（单笔≤10元）③ 让朋友帮你改支付密码</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-danger rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold">
+                            3
+                        </div>
+                        <p class="font-bold text-white mb-1">强制转移注意力</p>
+                        <p class="text-sm text-gray-400">从你的"替代活动清单"里随机选一个做：跑步、洗澡、看书、拼乐高、和朋友打电话</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-danger rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold">
+                            4
+                        </div>
+                        <p class="font-bold text-white mb-1">24小时冷静期</p>
+                        <p class="text-sm text-gray-400">24小时后再做决定。如果24小时后你还想买，再走一遍"消费决策助手"</p>
+                    </div>
+                </div>
+                <div class="mt-6 p-4 bg-danger/20 rounded-lg text-center">
+                    <p class="text-white font-bold">💡 提前准备好你的"替代活动清单"，写在手机备忘录里，冲动的时候直接打开</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-gray-900 rounded-2xl p-8">
+                <h3 class="text-2xl font-bold mb-6 flex items-center text-white">
+                    <i class="fa fa-calendar-check-o mr-3"></i>
+                    日常防骗习惯养成计划
+                </h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <h4 class="font-bold mb-3 text-white">每日5分钟复盘</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li>• 今天玩了多久游戏？</li>
+                            <li>• 有没有产生充值冲动？</li>
+                            <li>• 今天的游戏时间值得吗？</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <h4 class="font-bold mb-3 text-white">每周日总结</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li>• 本周总游戏时长是多少？</li>
+                            <li>• 本周充值了多少钱？</li>
+                            <li>• 有没有被套路的经历？</li>
+                            <li>• 下周的游戏计划是什么？</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <h4 class="font-bold mb-3 text-white">每月大检查</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li>• 本月总游戏时间和充值金额</li>
+                            <li>• 回顾"后悔清单"，总结教训</li>
+                            <li>• 调整下月游戏预算和时长</li>
+                            <li>• 卸载不常玩的游戏</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <h3 class="text-2xl font-bold mb-6 text-white">记住：你是游戏的玩家，不是资本的韭菜</h3>
+                <p class="text-gray-300 max-w-3xl mx-auto mb-8">
+                    游戏的本质是娱乐，是为了让你获得快乐。当游戏开始让你焦虑、让你后悔、让你不得不花钱才能获得快乐时，它就已经失去了原本的意义。
+                    真正的快乐不需要用钱来买，你的时间和金钱应该用在更有价值的地方。
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-6">
+                    <button id="shareGuide" class="px-8 py-3 bg-safe text-white rounded-lg font-bold shadow-lg shadow-safe/30 hover:shadow-xl hover:shadow-safe/40 transition-all transform hover:scale-105">
+                        <i class="fa fa-share-alt mr-2"></i>
+                        分享给你的游戏好友
+                    </button>
+                    <button id="downloadPDF" class="px-8 py-3 bg-transparent border-2 border-white text-white rounded-lg font-bold hover:bg-white/10 transition-colors">
+                        <i class="fa fa-download mr-2"></i>
+                        下载反诈指南PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-6 md:mb-0">
+                    <i class="fa fa-shield text-danger text-2xl"></i>
+                    <span class="text-xl font-bold text-white">游戏消费反诈中心</span>
+                </div>
+                <div class="text-gray-400 text-center md:text-right">
+                    <p>基于马克思主义政治经济学深度调研</p>
+                    <p class="mt-2">© 2026 游戏消费反诈指南 | 拒绝资本收割，理性游戏消费</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    // 关闭移动端菜单
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // 抽卡模拟器
+        let gachaSpent = 0;
+        let gachaCount = 0;
+        let gachaPity = 90;
+        const gachaSpentEl = document.getElementById('gachaSpent');
+        const gachaCountEl = document.getElementById('gachaCount');
+        const gachaPityEl = document.getElementById('gachaPity');
+        const gachaResultEl = document.getElementById('gachaResult');
+        const singleGachaBtn = document.getElementById('singleGacha');
+        const tenGachaBtn = document.getElementById('tenGacha');
+        const resetGachaBtn = document.getElementById('resetGacha');
+
+        function doGacha(count) {
+            const cost = count === 1 ? 16 : 160;
+            gachaSpent += cost;
+            gachaCount += count;
+            
+            let results = [];
+            let gotSSR = false;
+            
+            for (let i = 0; i < count; i++) {
+                gachaPity--;
+                const rand = Math.random();
+                const probability = gachaPity <= 10 ? 0.1 + (10 - gachaPity) * 0.09 : 0.006;
+                
+                if (rand < probability || gachaPity === 0) {
+                    results.push('<span class="text-yellow-400 font-bold">SSR 限定角色</span>');
+                    gotSSR = true;
+                    gachaPity = 90;
+                } else if (rand < 0.051) {
+                    results.push('<span class="text-purple-400">SR 角色</span>');
+                } else {
+                    results.push('<span class="text-gray-400">R 角色</span>');
+                }
+            }
+            
+            gachaSpentEl.textContent = gachaSpent;
+            gachaCountEl.textContent = gachaCount;
+            gachaPityEl.textContent = gachaPity;
+            
+            if (count === 1) {
+                gachaResultEl.innerHTML = results[0];
+            } else {
+                gachaResultEl.innerHTML = results.join(' | ');
+            }
+            
+            if (gotSSR) {
+                gachaResultEl.innerHTML += '<br><br><span class="text-green-400">恭喜你抽到了限定SSR！</span><br><span class="text-gray-400">你花费了 ' + gachaSpent + ' 元，平均每抽 ' + (gachaSpent / gachaCount).toFixed(2) + ' 元</span>';
+            } else {
+                gachaResultEl.innerHTML += '<br><br><span class="text-red-400">还没抽到限定SSR，继续加油？</span><br><span class="text-gray-400">距离保底还有 ' + gachaPity + ' 抽，还需要花费 ' + (gachaPity * 16) + ' 元</span>';
+            }
+            
+            // 添加动画效果
+            gachaResultEl.classList.add('animate-fade-in-up');
+            setTimeout(() => {
+                gachaResultEl.classList.remove('animate-fade-in-up');
+            }, 800);
+        }
+
+        singleGachaBtn.addEventListener('click', () => doGacha(1));
+        tenGachaBtn.addEventListener('click', () => doGacha(10));
+        resetGachaBtn.addEventListener('click', () => {
+            gachaSpent = 0;
+            gachaCount = 0;
+            gachaPity = 90;
+            gachaSpentEl.textContent = '0';
+            gachaCountEl.textContent = '0';
+            gachaPityEl.textContent = '90';
+            gachaResultEl.innerHTML = '<p class="text-gray-500">点击下方按钮开始抽卡</p>';
+        });
+
+        // 战令损失计算器
+        const battlepassTimeEl = document.getElementById('battlepassTime');
+        const battlepassValueEl = document.getElementById('battlepassValue');
+        const battlepassLossEl = document.getElementById('battlepassLoss');
+        const useAllRewardsEl = document.getElementById('useAllRewards');
+        const timeValueEl = document.getElementById('timeValue');
+        const seasonDaysEl = document.getElementById('seasonDays');
+        const calculateBattlepassBtn = document.getElementById('calculateBattlepass');
+
+        calculateBattlepassBtn.addEventListener('click', () => {
+            const useRate = parseFloat(useAllRewardsEl.value);
+            const timeValue = parseFloat(timeValueEl.value);
+            const seasonDays = parseInt(seasonDaysEl.value);
+            
+            // 假设每天需要30分钟完成任务
+            const dailyTime = 0.5;
+            const totalTime = dailyTime * seasonDays;
+            const claimedValue = 688 * useRate;
+            const timeCost = totalTime * timeValue;
+            const totalLoss = 38 + timeCost - claimedValue;
+            
+            battlepassTimeEl.textContent = totalTime.toFixed(1);
+            battlepassValueEl.textContent = claimedValue.toFixed(0);
+            battlepassLossEl.textContent = totalLoss.toFixed(0);
+            
+            // 添加动画效果
+            battlepassTimeEl.classList.add('animate-count-up');
+            battlepassValueEl.classList.add('animate-count-up');
+            battlepassLossEl.classList.add('animate-count-up');
+            setTimeout(() => {
+                battlepassTimeEl.classList.remove('animate-count-up');
+                battlepassValueEl.classList.remove('animate-count-up');
+                battlepassLossEl.classList.remove('animate-count-up');
+            }, 2000);
+        });
+
+        // 符号价值骗局真相显示
+        const skinTruths = {
+            skin1: "皮肤只是一串代码，没有任何实际功能。所谓的\"身份象征\"只是资本为了让你多花钱而制造出来的虚假概念。在现实生活中，没有人会因为你有一款游戏皮肤而高看你一眼。",
+            skin2: "限定皮肤的\"独特性\"完全是人为制造的。游戏公司可以随时让它返场，也可以推出更\"独特\"的皮肤来让你之前买的皮肤贬值。",
+            skin3: "情怀是最廉价的收割工具。资本利用你的童年回忆和情感共鸣，把一文不值的虚拟商品卖出天价。真正的情怀不需要用钱来证明。",
+            skin4: "好看的皮肤带来的快乐只能持续3天。3天后，你就会习惯它的存在，它再也不会给你带来任何额外的快乐。而你花出去的钱却再也回不来了。"
+        };
+
+        function showTruth(id) {
+            const skinTruthEl = document.getElementById('skinTruth');
+            skinTruthEl.innerHTML = `<p class="text-gray-300">${skinTruths[id]}</p>`;
+            skinTruthEl.classList.add('animate-fade-in-up');
+            setTimeout(() => {
+                skinTruthEl.classList.remove('animate-fade-in-up');
+            }, 800);
+        }
+
+        // 阶梯充值模拟器
+        const tierTotalEl = document.getElementById('tierTotal');
+        const tierBtns = document.querySelectorAll('.tier-btn');
+        const resetTierBtn = document.getElementById('resetTier');
+        const tierContainer = document.getElementById('tierContainer');
+
+        const tiers = [
+            { amount: 6, reward: "首充大礼包" },
+            { amount: 30, reward: "稀有道具" },
+            { amount: 98, reward: "史诗皮肤" },
+            { amount: 198, reward: "传说皮肤" },
+            { amount: 648, reward: "限定皮肤" }
+        ];
+
+        let currentTier = 0;
+        let tierTotal = 0;
+
+        tierBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tier = parseInt(btn.dataset.tier);
+                const amount = parseInt(btn.dataset.amount);
+                
+                if (tier > currentTier + 1) {
+                    alert("你需要先购买上一档奖励！");
+                    return;
+                }
+                
+                if (tier === currentTier + 1) {
+                    currentTier = tier;
+                    tierTotal += amount;
+                    
+                    tierTotalEl.textContent = tierTotal;
+                    
+                    // 显示下一档位
+                    if (currentTier < tiers.length) {
+                        const nextBtn = document.querySelector(`[data-tier="${currentTier + 1}"]`);
+                        if (nextBtn) {
+                            nextBtn.classList.remove('tier-hidden');
+                        }
+                    } else {
+                        alert("恭喜你！你已经购买了所有档位的奖励！\n\n你总共花费了 " + tierTotal + " 元。\n\n这些钱可以买 " + Math.floor(tierTotal / 15) + " 杯奶茶，或者 " + Math.floor(tierTotal / 50) + " 本书。");
+                    }
+                    
+                    // 高亮当前档位
+                    tierBtns.forEach(b => b.classList.remove('bg-danger'));
+                    btn.classList.add('bg-danger');
+                }
+            });
+        });
+
+        resetTierBtn.addEventListener('click', () => {
+            currentTier = 0;
+            tierTotal = 0;
+            tierTotalEl.textContent = "0";
+            tierBtns.forEach(btn => {
+                btn.classList.remove('bg-danger');
+                if (parseInt(btn.dataset.tier) > 1) {
+                    btn.classList.add('tier-hidden');
+                }
+            });
+        });
+
+        // 总损失计算器
+        const playYearsEl = document.getElementById('playYears');
+        const dailyHoursEl = document.getElementById('dailyHours');
+        const monthlySpendEl = document.getElementById('monthlySpend');
+        const hourlyValueEl = document.getElementById('hourlyValue');
+        const calculateLossBtn = document.getElementById('calculateLoss');
+
+        const totalHoursEl = document.getElementById('totalHours');
+        const totalDaysEl = document.getElementById('totalDays');
+        const totalMonthsEl = document.getElementById('totalMonths');
+        const totalMoneyEl = document.getElementById('totalMoney');
+        const timeValueLossEl = document.getElementById('timeValueLoss');
+        const totalLossEl = document.getElementById('totalLoss');
+        const tripsEl = document.getElementById('trips');
+        const booksEl = document.getElementById('books');
+        const coursesEl = document.getElementById('courses');
+
+        calculateLossBtn.addEventListener('click', () => {
+            const playYears = parseFloat(playYearsEl.value);
+            const dailyHours = parseFloat(dailyHoursEl.value);
+            const monthlySpend = parseFloat(monthlySpendEl.value);
+            const hourlyValue = parseFloat(hourlyValueEl.value);
+            
+            const totalHours = playYears * 365 * dailyHours;
+            const totalDays = Math.floor(totalHours / 24);
+            const totalMonths = Math.floor(totalDays / 30);
+            const totalMoney = playYears * 12 * monthlySpend;
+            const timeValueLoss = totalHours * hourlyValue;
+            const totalLoss = totalMoney + timeValueLoss;
+            
+            // 替代用途计算
+            const trips = Math.floor(totalLoss / 2000); // 假设一次国内旅游2000元
+            const books = Math.floor(totalLoss / 50); // 假设一本书50元
+            const courses = Math.floor(totalLoss / 300); // 假设一门在线课程300元
+            
+            // 更新显示
+            totalHoursEl.textContent = Math.floor(totalHours);
+            totalDaysEl.textContent = totalDays;
+            totalMonthsEl.textContent = totalMonths;
+            totalMoneyEl.textContent = Math.floor(totalMoney);
+            timeValueLossEl.textContent = Math.floor(timeValueLoss);
+            totalLossEl.textContent = Math.floor(totalLoss);
+            tripsEl.textContent = trips;
+            booksEl.textContent = books;
+            coursesEl.textContent = courses;
+            
+            // 添加动画效果
+            totalHoursEl.classList.add('animate-count-up');
+            totalDaysEl.classList.add('animate-count-up');
+            totalMonthsEl.classList.add('animate-count-up');
+            totalMoneyEl.classList.add('animate-count-up');
+            timeValueLossEl.classList.add('animate-count-up');
+            totalLossEl.classList.add('animate-count-up');
+            tripsEl.classList.add('animate-count-up');
+            booksEl.classList.add('animate-count-up');
+            coursesEl.classList.add('animate-count-up');
+            
+            setTimeout(() => {
+                totalHoursEl.classList.remove('animate-count-up');
+                totalDaysEl.classList.remove('animate-count-up');
+                totalMonthsEl.classList.remove('animate-count-up');
+                totalMoneyEl.classList.remove('animate-count-up');
+                timeValueLossEl.classList.remove('animate-count-up');
+                totalLossEl.classList.remove('animate-count-up');
+                tripsEl.classList.remove('animate-count-up');
+                booksEl.classList.remove('animate-count-up');
+                coursesEl.classList.remove('animate-count-up');
+            }, 2000);
+        });
+
+        // 消费决策助手
+        const decisionBtns = document.querySelectorAll('.decision-btn');
+        const decisionResultEl = document.getElementById('decisionResult');
+        const resetDecisionBtn = document.getElementById('resetDecision');
+
+        let decisions = {};
+
+        decisionBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const question = btn.dataset.question;
+                const answer = btn.dataset.answer;
+                
+                // 移除同问题的其他按钮的选中状态
+                document.querySelectorAll(`[data-question="${question}"]`).forEach(b => {
+                    b.classList.remove('bg-safe', 'bg-danger', 'text-white');
+                    b.classList.add('bg-gray-700');
+                });
+                
+                // 添加当前按钮的选中状态
+                btn.classList.remove('bg-gray-700');
+                btn.classList.add(answer === 'yes' ? 'bg-safe' : 'bg-danger', 'text-white');
+                
+                decisions[question] = answer;
+                
+                // 检查是否所有问题都回答了
+                if (Object.keys(decisions).length === 5) {
+                    // 计算结果
+                    const yesCount = Object.values(decisions).filter(a => a === 'yes').length;
+                    
+                    if (yesCount === 5) {
+                        decisionResultEl.innerHTML = `
+                            <div class="bg-safe/20 border border-safe rounded-lg p-4">
+                                <p class="text-safe font-bold mb-2">✅ 可以购买</p>
+                                <p class="text-gray-300">你已经经过了理性思考，这个消费是合理的。</p>
+                            </div>
+                        `;
+                    } else {
+                        decisionResultEl.innerHTML = `
+                            <div class="bg-danger/20 border border-danger rounded-lg p-4">
+                                <p class="text-danger font-bold mb-2">❌ 不要购买</p>
+                                <p class="text-gray-300">你有 ${5 - yesCount} 个问题的答案是否定的，这个消费很可能会让你后悔。</p>
+                            </div>
+                        `;
+                    }
+                }
+            });
+        });
+
+        resetDecisionBtn.addEventListener('click', () => {
+            decisions = {};
+            decisionBtns.forEach(btn => {
+                btn.classList.remove('bg-safe', 'bg-danger', 'text-white');
+                btn.classList.add('bg-gray-700');
+            });
+            decisionResultEl.innerHTML = '<p class="text-gray-400">回答完所有问题后，系统会给出建议</p>';
+        });
+
+        // 分享和下载按钮
+        document.getElementById('shareGuide').addEventListener('click', () => {
+            if (navigator.share) {
+                navigator.share({
+                    title: '游戏消费反诈指南 | 揭穿资本收割套路',
+                    text: '警惕游戏消费陷阱！你以为的"快乐消费"，可能是资本精心设计的收割骗局。',
+                    url: window.location.href
+                });
+            } else {
+                // 复制链接到剪贴板
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    alert('链接已复制到剪贴板！快分享给你的游戏好友吧！');
+                });
+            }
+        });
+
+        document.getElementById('downloadPDF').addEventListener('click', () => {
+            alert('PDF下载功能正在开发中，你可以先保存这个网页到收藏夹，随时查看！');
+        });
+
+        // 页面加载完成后，添加元素进入动画
+        window.addEventListener('load', () => {
+            // 为所有section添加进入动画
+            const sections = document.querySelectorAll('section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in-up');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
